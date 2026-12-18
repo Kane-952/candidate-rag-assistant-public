@@ -4,6 +4,34 @@
 
 演示知识库采用虚构候选人和项目样例。
 
+## 效果展示
+
+以下截图来自公开演示版的本地运行，使用虚构候选人资料、实际检索与重排，以及离线模型响应。
+
+### 助手首页
+
+从推荐问题开始对话，也可以直接输入感兴趣的问题。
+
+![候选人 AI 助手首页与推荐问题](docs/images/assistant-home.png)
+
+### 多轮项目问答
+
+围绕同一项目继续追问，助手结合历史对话改写检索问题，给出有证据支持的回答。
+
+![项目检索方法与混合检索原理的多轮问答](docs/images/multi-turn-chat.png)
+
+### 资料不足时的回答
+
+证据门控识别知识库中没有记录的信息，返回明确的答复。
+
+![竞赛获奖经历缺少证据时的拒答效果](docs/images/evidence-refusal.png)
+
+### RAG Inspector · 检索与证据诊断
+
+查看检索排序、重排分数、最终 Context 及证据判断过程，定位答案依据。
+
+![Inspector 展示混合检索结果、原文证据和核验状态](docs/images/retrieval-inspector.png)
+
 ## 项目能力与代码入口
 
 ```text
@@ -52,6 +80,8 @@ cp .env.example .env
 ```
 
 打开 `http://127.0.0.1:8000/`，填写示例邮箱 `reviewer@example.com`。默认 `AUTH_DELIVERY=local` 将登录链接写入 `.cache/auth-outbox/` 的新 `.txt` 文件；复制链接，在本地浏览器打开即可登录。设置 `INSPECTOR_ADMIN_EMAILS=["reviewer@example.com"]` 并重启后，该邮箱可以访问管理员页面。
+
+<img src="docs/images/email-login.png" alt="一次性邮箱登录链接申请页面" width="480">
 
 `start_local.py` 检查知识库和索引，在资料变化时自动重建索引，再启动回环地址服务。手动启动方式：
 
