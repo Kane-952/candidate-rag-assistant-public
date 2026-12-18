@@ -1,8 +1,10 @@
-# Candidate RAG Assistant · Public Demo
+# Kane · Personal AI Assistant
+
+**简体中文** | [English](README.en.md)
 
 面向候选人资料问答的 RAG 项目。系统从 Markdown 检索证据，判断问题可回答性，生成答案后检查引用和事实支持度，再向用户发布正文。邮箱登录、会话隔离、管理员诊断和反馈回归组成完整的问答与改进流程。
 
-演示知识库采用虚构候选人和项目样例。
+公开版采用 Kane 的卡通头像与个人助手界面，知识库使用虚构候选人和项目样例。
 
 ## 效果展示
 
@@ -149,11 +151,3 @@ uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT --workers 1
 展示仓库使用独立历史。更新时导出选定源 commit，替换资料与身份资源，检查差异，完成敏感信息扫描和测试后提交。操作步骤见 [手动更新说明](docs/PUBLIC_SYNC.md)。
 
 项目当前未设置许可证，依赖与资源按各自许可使用。
-
-## English overview
-
-Candidate RAG Assistant answers questions about candidate profiles using Markdown ingestion, BM25 and FAISS dense retrieval, RRF fusion, optional reranking, evidence gating, citation checks and post-generation verification. The demo uses synthetic candidate data.
-
-Email sessions isolate conversations. Administrator tools expose retrieval traces and feedback analysis. The chat stream publishes verified text, bounds pending requests and supports cooperative cancellation. API responses retain source evidence while the chat UI uses a concise text layout.
-
-The offline suite passes 75 tests covering the RAG workflow, authentication, feedback and request control. Local setup uses Python 3.12.13 and user-provided model credentials.

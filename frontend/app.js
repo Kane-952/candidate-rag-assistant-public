@@ -37,14 +37,14 @@ function addMessage(role, text, extraClass = '') {
   app.classList.remove('is-empty');
   const article = document.createElement('article');
   article.className = 'message ' + role + ' ' + extraClass;
-  article.setAttribute('aria-label', role === 'user' ? '你的消息' : '示例候选人 AI Assistant 的回复');
+  article.setAttribute('aria-label', role === 'user' ? '你的消息' : 'Kane AI Assistant 的回复');
   if (role === 'assistant') {
     const label = document.createElement('div');
     label.className = 'message-label';
     const avatar = document.createElement('span');
     avatar.className = 'message-avatar';
     const image = document.createElement('img');
-    image.src = '/assets/demo-avatar.svg';
+    image.src = '/assets/kane-avatar.png';
     image.alt = '';
     image.width = 35;
     image.height = 35;
@@ -52,7 +52,7 @@ function addMessage(role, text, extraClass = '') {
     const identity = document.createElement('span');
     identity.className = 'identity';
     const name = document.createElement('strong');
-    name.textContent = '示例候选人 Demo';
+    name.textContent = 'Kane';
     const roleName = document.createElement('span');
     roleName.textContent = 'AI Assistant';
     identity.append(name, roleName);

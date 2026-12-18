@@ -208,14 +208,14 @@ def deliver_link(settings, email: str, token: str):
         path.chmod(0o600)
         return
     message = EmailMessage()
-    message['Subject'] = 'Demo AI Assistant 登录链接'
+    message['Subject'] = 'Kane AI Assistant 登录链接'
     message['From'] = settings.smtp_from
     message['To'] = email
     message.set_content(
-        f'Demo AI Assistant\n\n'
-        f'你正在访问 Demo 的 AI 求职助手。\n\n'
+        f'Kane AI Assistant\n\n'
+        f'你正在访问 Kane 的个人 AI 助手。\n\n'
         f'点击下面的链接完成登录：\n'
-        f'登录 Demo AI Assistant：\n{link}\n\n'
+        f'登录 Kane AI Assistant：\n{link}\n\n'
         f'该链接在 {settings.auth_link_ttl_seconds // 60} 分钟内有效，并且只能使用一次。'
     )
     context = ssl.create_default_context()

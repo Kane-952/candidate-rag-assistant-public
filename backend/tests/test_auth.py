@@ -19,7 +19,7 @@ def test_private_routes_links_logout_and_audit(tmp_path):
         assert client.get('/login').status_code == 200
         assert client.get('/login.css').status_code == 200
         assert client.get('/login.js').status_code == 200
-        for path in ('/app.js', '/style.css', '/assets/demo-avatar.svg', '/docs', '/openapi.json'):
+        for path in ('/app.js', '/style.css', '/assets/kane-avatar.png', '/docs', '/openapi.json'):
             assert client.get(path).status_code == 401
         assert client.get('/health').status_code == 503  # Public, but RAG is not configured in this test.
         for path in ('/chat', '/chat/stream', '/feedback'):
@@ -184,8 +184,8 @@ def test_smtp_mode_sends_magic_link_and_sets_secure_cookie(tmp_path):
             smtp.login.assert_called_once_with('sender', 'test-password')
             sent = smtp.send_message.call_args.args[0]
             assert sent['To'] == EMAIL
-            assert sent['Subject'] == 'Demo AI Assistant 登录链接'
-            assert '你正在访问 Demo 的 AI 求职助手。' in sent.get_content()
+            assert sent['Subject'] == 'Kane AI Assistant 登录链接'
+            assert '你正在访问 Kane 的个人 AI 助手。' in sent.get_content()
             assert '只能使用一次' in sent.get_content()
             assert '作品集' not in sent.get_content()
             link = next(line for line in sent.get_content().splitlines() if line.startswith('https://'))
@@ -229,8 +229,8 @@ def test_qq_smtp_ssl_magic_link_and_redacted_error(tmp_path, caplog):
             smtp.login.assert_called_once_with('sender@example.com', 'qq-authorization-code')
             sent = smtp.send_message.call_args.args[0]
             assert sent['From'] == 'sender@example.com' and sent['To'] == EMAIL
-            assert sent['Subject'] == 'Demo AI Assistant 登录链接'
-            assert '你正在访问 Demo 的 AI 求职助手。' in sent.get_content()
+            assert sent['Subject'] == 'Kane AI Assistant 登录链接'
+            assert '你正在访问 Kane 的个人 AI 助手。' in sent.get_content()
             assert '只能使用一次' in sent.get_content()
             assert '作品集' not in sent.get_content()
             link = next(line for line in sent.get_content().splitlines()

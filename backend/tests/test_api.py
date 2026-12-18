@@ -12,10 +12,10 @@ def test_api_ui_validation_history_and_safe_error(tmp_path):
     with client_for(app) as client:
         login(client, settings)
         assert client.get('/').status_code == 200
-        assert '你好，我是示例候选人' in client.get('/').text
-        assert '虚构候选人资料 · RAG 工程演示' in client.get('/').text
+        assert '你好，我是 <span>Kane</span>' in client.get('/').text
+        assert '个人资料问答 · RAG 工程实践' in client.get('/').text
         assert 'data-question' not in client.get('/').text
-        assert client.get('/assets/demo-avatar.svg').status_code == 200
+        assert client.get('/assets/kane-avatar.png').status_code == 200
         assert client.get('/app.js').status_code == 200
         assert client.get('/health').status_code == 503
         assert client.get('/health').json() == {'status': 'unavailable'}
